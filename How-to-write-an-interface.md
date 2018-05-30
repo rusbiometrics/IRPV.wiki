@@ -63,7 +63,7 @@ NullImplIRPV11::~NullImplIRPV11() {}
 ReturnStatus
 NullImplIRPV11::initialize(const std::string &configDir)
 {
-    // коды возврата можно посмотреть здесь https://github.com/rusbiometrics/IRPV/blob/master/irpv.h#L92 
+    // коды возврата можно [посмотреть здесь](https://github.com/rusbiometrics/IRPV/blob/master/irpv.h#L92) 
     return ReturnStatus(ReturnCode::Success); // наш алгоритм по сути пустышка, поэтому я ничего не буду загружать с диска
 }
 
@@ -98,3 +98,9 @@ VerifInterface::getImplementation() // Ключевой момент, опред
 ```  
 
 Определение говорит само за себя, здесь нечего добавить, кроме того, что мы явно используем механизмы наследования в языке С++. Позже, программа, которая будет выполнять тестирование нашего алгоритма, создаст (при помощи метода *getImplementation*) и будет работать с экземпляром класса VerifInterface. Но так как во время её сборки мы будем линковаться к нашей динамической библиотеке, то, в результате, в тесте будет работать именно наша реализация методов *initialize*, *createTemplate* и *matchTemplates*.   
+
+Таким образом, мы подготовили исходники для сборки нашего \*.so (или *.dll) файла. Давайте представим, что мы работаем в ОС Linux Ubuntu. Для сборки нашей библиотеки необходимо выполнить:
+
+```bash
+gcc -shared -o libhello.so -fPIC hello.c
+```
