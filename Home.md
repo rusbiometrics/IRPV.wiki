@@ -12,6 +12,6 @@
 
 Я **тестировщик**, буду проводить испытания, мне нужно понять где, как и что для этого нужно? 
 
-1) Как развернуть испытательный стенд?
+1) [Как развернуть испытательный стенд?](https://github.com/rusbiometrics/IRPV/wiki/How-to-prepare-testing-machine)
 
-2) Как провести испытание?
+2) [Как провести испытание?](https://github.com/rusbiometrics/IRPV/wiki/How-to-run-test)
