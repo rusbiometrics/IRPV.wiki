@@ -91,14 +91,17 @@ NullImplIRPV11::matchTemplates(
         const std::vector<uint8_t> &enrollTemplate,
         double &similarity)
 {
-    similarity = std::rand(); // генерируем случайную меру близости в диапазоне от 0 до RND_MAX
+    // Генерируем случайную меру близости (от 0 до RND_MAX)
+    similarity = std::rand(); 
     return ReturnStatus(ReturnCode::Success);
 }
 
+// Ключевой момент, определяем статический метод базового абстрактного класса
 std::shared_ptr<VerifInterface>
-VerifInterface::getImplementation() // Ключевой момент, определяем статический метод базового абстрактного метода
+VerifInterface::getImplementation() 
 {
-    return std::make_shared<NullImplIRPV11>(); // заметьте, что здесь мы создаём и возвращаем указатель уже на наш не абстрактный класс
+    // Возвращаем указатель на экземпляр нашего (неабстрактного) класса
+    return std::make_shared<NullImplIRPV11>(); 
 }
 ```  
 
@@ -114,7 +117,8 @@ git clone https://github.com/rusbiometrics/IRPV.git
 2) Собрать нашу динамическую библиотеку (пусть исходники хранятся в директории nullImpl):
 
 ```bash
-g++ -c -Wall -fPIC -DBUILD_SHARED_LIBRARY -InullImpl -IIRPV -o nullimplirpv11.o /nullImpl/nullimplirpv11.cpp
+g++ -c -Wall -fPIC -DBUILD_SHARED_LIBRARY -InullImpl -IIRPV
+-o nullimplirpv11.o /nullImpl/nullimplirpv11.cpp
 g++ -shared -o irpv_11_null_0_cpu.so nullimplirpv11.o
 ```
 
