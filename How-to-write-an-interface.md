@@ -23,23 +23,27 @@ public:
     NullImplIRPV11();
     ~NullImplIRPV11() override;
 
+    // Здесь нужно загружать ресурсы алгоритма
     ReturnStatus
-    initialize(const std::string &configDir) override; // здесь нужно загружать ресурсы необходимые для работы
+    initialize(const std::string &configDir) override; 
 
+    // Здесь нужно вычислять биометрический шаблон
     ReturnStatus
     createTemplate(
             const Image &image,
             TemplateRole role,
-            std::vector<uint8_t> &templ) override; // здесь нужно вычислять биометрический шаблон
+            std::vector<uint8_t> &templ) override;
 
+    // Здесь нужно сравнивать биометрические шаблоны
     ReturnStatus
     matchTemplates(
             const std::vector<uint8_t> &verifTemplate,
             const std::vector<uint8_t> &enrollTemplate,
-            double &similarity) override; // здесь нужно сравнивать биометрические шаблоны
+            double &similarity) override; 
 
 private:
-    // Здесь можно добавить необходимые для работы алгоритма переменные, функции, всё что Вам нужно
+    // Здесь можно добавить необходимые для работы алгоритма
+    // переменные, функции, и вообще всё, что Вам нужно
 };
 }
 
@@ -63,8 +67,9 @@ NullImplIRPV11::~NullImplIRPV11() {}
 ReturnStatus
 NullImplIRPV11::initialize(const std::string &configDir)
 {
-    // коды возврата можно [посмотреть здесь](https://github.com/rusbiometrics/IRPV/blob/master/irpv.h#L92) 
-    return ReturnStatus(ReturnCode::Success); // наш алгоритм по сути пустышка, поэтому я ничего не буду загружать с диска
+    // Наш алгоритм является пустышкой, поэтому я ничего не буду
+    // загружать с диска и просто верну код успешного выполнения задачи
+    return ReturnStatus(ReturnCode::Success); 
 }
 
 ReturnStatus
@@ -72,11 +77,11 @@ NullImplIRPV11::createTemplate(const Image &image,
         TemplateRole role,
         std::vector<uint8_t> &templ)
 {
+    // Здесь наш алгоритм должен создать биометрический шаблон, для
+    // имитации мы будем просто копировать в качестве шаблона вот такую строку:
     string blurb{"Long time ago in a galaxy far far away...\n"};
-
     templ.resize(blurb.size());
     memcpy(templ.data(), blurb.c_str(), blurb.size());
-
     return ReturnStatus(ReturnCode::Success);
 }
 
